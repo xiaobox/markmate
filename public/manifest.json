@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "MarkMate Extension Starter",
+  "version": "0.3.0",
+  "description": "Chrome extension starter with React + TypeScript + Vite.",
+  "action": {
+    "default_title": "MarkMate Hello",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "assets/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["assets/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
